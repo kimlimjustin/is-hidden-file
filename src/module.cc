@@ -5,7 +5,7 @@
 #include <windows.h>
 using namespace std;
 
-void throwIfNotSuccess(napi_env env, napi_status status, char *msg)
+void throwIfNotSuccess(napi_env env, napi_status status, const char *msg)
 {
 	if (status != napi_ok)
 	{
@@ -44,6 +44,7 @@ napi_value isHiddenFile(napi_env env, napi_callback_info info)
 
 	napi_value result;
 	status = napi_get_boolean(env, checkHiddenFile(path), &result);
+	free(path);
 	return result;
 }
 
@@ -54,6 +55,7 @@ napi_value Init(napi_env env, napi_value exports){
 
 	throwIfNotSuccess(env, napi_set_named_property(env, exports, "isHiddenFile", fn), "Unable to populate exports");
 
+	return exports;
 }
 
 NAPI_MODULE(NODE_GYP_MODULE_NAME, Init)
