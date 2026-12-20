@@ -16,7 +16,7 @@
   "scripts": {
     "install": "node src/install.js",
     "test": "jest",
-    "native_build": "node-gyp rebuild"
+    "native_build": "node-gyp rebuild --enable-pgo-use=false"
   },
   "keywords": [
     "file",
