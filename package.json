@@ -1,6 +1,6 @@
 {
   "name": "@freik/is-hidden-file",
-  "version": "1.13.2",
+  "version": "1.14.0",
   "description": "Check if a file/folder is hidden on node js that works on any platform.",
   "author": "Kevin Frei <kevinfrei@hotmail.com>",
   "repository": {
@@ -23,16 +23,16 @@
   },
   "scripts": {
     "install": "run-script-os",
-    "install:win32": "cmake-js compile && yarn run cleanup",
+    "install:win32": "cmake-js compile && npm run cleanup",
     "install:default": "echo No custom build step required",
     "clean": "rimraf lib",
     "cjscompat": "echo '{\"type\":\"commonjs\"}'> ./lib/cjs/package.json",
     "esmcompat": "echo '{\"type\":\"module\"}'> ./lib/esm/package.json",
-    "compat": "yarn cjscompat && yarn esmcompat",
-    "build": "tsc --project tsconfig.cjs.json && tsc --project tsconfig.esm.json && yarn compat",
-    "cleanbuild": "yarn clean && yarn build",
-    "prepare": "yarn build",
-    "prepublishOnly": "yarn test",
+    "compat": "npm run cjscompat && npm run esmcompat",
+    "build": "tsc --project tsconfig.cjs.json && tsc --project tsconfig.esm.json && npm run compat",
+    "cleanbuild": "npm run clean && npm run build",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run test",
     "test": "jest --config jestconfig.json",
     "format": "er format",
     "cleanup": "cmd /c rd /s /q build"
@@ -50,15 +50,15 @@
   "devDependencies": {
     "@freik/build-tools": "^3.6.11",
     "@types/jest": "^30.0.0",
-    "@types/node": "^25.3.0",
-    "jest": "^30.2.0",
-    "prettier": "^3.8.1",
-    "rimraf": "^6.1.3",
-    "ts-jest": "^29.4.6",
-    "typescript": "5.9.3"
+    "@types/node": "^26.6.12",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.6",
+    "ts-jest": "^29.4.16",
+    "typescript": "6.0.3"
   },
   "dependencies": {
-    "cmake-js": "^8.0.0",
+    "cmake-js": "^9.0.0",
     "run-script-os": "^1.1.6"
   },
   "files": [
@@ -69,6 +69,5 @@
   ],
   "engines": {
     "node": "^14.13.1 || >= 16.0.0"
-  },
-  "packageManager": "yarn@4.12.0"
+  }
 }

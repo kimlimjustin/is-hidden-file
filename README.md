@@ -9,7 +9,7 @@ Check if a file/folder is hidden on all platforms.
 > to use CMake (reliable!) instead of node-gyp (inscrutably broken constantly
 > for me), with other fixes (like an obvious memory leak)
 
-_**Note** This will slow down your `yarn install`/`npm install`s, particularly
+_**Note** This will slow down your `npm install`s, particularly
 on Windows! The speed hit seems unavoidable. Package managers are terrible at
 understanding build dependencies, so they'll rebuild this whenever it gets
 installed, even if nothing changed. And the rebuild invokes some platform
@@ -26,7 +26,6 @@ pre-built x86 and AMD64 binaries in the NPM package..._
 ## Installation
 
 - npm: `npm i is-hidden-file`
-- yarn: `yarn add is-hidden-file`
 
 ## Usage
 
