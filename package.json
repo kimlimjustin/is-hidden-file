@@ -1,6 +1,6 @@
 {
   "name": "@freik/is-hidden-file",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "description": "Check if a file/folder is hidden on node js that works on any platform.",
   "author": "Kevin Frei <kevinfrei@hotmail.com>",
   "repository": {
@@ -26,8 +26,12 @@
     "install:win32": "cmake-js compile && npm run cleanup",
     "install:default": "echo No custom build step required",
     "clean": "rimraf lib",
-    "cjscompat": "echo '{\"type\":\"commonjs\"}'> ./lib/cjs/package.json",
-    "esmcompat": "echo '{\"type\":\"module\"}'> ./lib/esm/package.json",
+    "cjscompat": "run-script-os",
+    "cjscompat:win32": "echo {\"type\":\"commonjs\"}> ./lib/cjs/package.json",
+    "cjscompat:default": "echo '{\"type\":\"commonjs\"}'> ./lib/cjs/package.json",
+    "esmcompat": "run-script-os",
+    "esmcompat:win32": "echo {\"type\":\"module\"}> ./lib/esm/package.json",
+    "esmcompat:default": "echo '{\"type\":\"module\"}'> ./lib/esm/package.json",
     "compat": "npm run cjscompat && npm run esmcompat",
     "build": "tsc --project tsconfig.cjs.json && tsc --project tsconfig.esm.json && npm run compat",
     "cleanbuild": "npm run clean && npm run build",
