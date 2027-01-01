@@ -48,7 +48,7 @@ function getGetter() {
 
   if (process.versions.bun) {
     try {
-      const { dlopen, FFIType, ptr } = re_quire('bun:ffi');
+      const { dlopen, FFIType, ptr } = require('bun:ffi');
       const kernel32 = dlopen('kernel32.dll', {
         GetFileAttributesW: { args: [FFIType.ptr], returns: FFIType.u32 },
       });
@@ -63,7 +63,7 @@ function getGetter() {
     }
   }
 
-  const koffi = re_quire('koffi');
+  const koffi = require('koffi');
   const kernel32 = koffi.load('kernel32.dll');
   const GetFileAttributesW = kernel32.func(
     'uint32 __stdcall GetFileAttributesW(const char16_t *lpFileName)',

@@ -1,6 +1,6 @@
 {
   "name": "@freik/is-hidden-file",
-  "version": "1.14.1",
+  "version": "2.0.0",
   "description": "Check if a file/folder is hidden on node js that works on any platform.",
   "author": "Kevin Frei <kevinfrei@hotmail.com>",
   "repository": {
@@ -18,31 +18,41 @@
     }
   },
   "scripts": {
-    "clean": "rimraf ./lib",
+    "test": "node --test --experimental-test-coverage",
+    "test:bun": "bun test",
+    "clean": "bun ./scripts/clean.ts",
     "build": "tsc --project tsconfig.json",
-    "cleanbuild": "npm run clean && npm run build",
     "prepare": "tsc --project tsconfig.json",
-    "prepublishOnly": "jest --config jestconfig.json",
-    "-!!-": "Only use this one if you're testing on Node. Just use 'bun test'",
-    "test": "jest --config jestconfig.json"
+    "format": "prettier -w package.json *.md scripts/**/*.ts src/**/*.ts"
   },
-  "keywords": ["file", "is", "hidden", "dot", "is-hidden", "windows", "linux"],
+  "keywords": ["file", "hidden", "dot", "is-hidden"],
   "license": "MIT",
   "devDependencies": {
-    "@freik/build-tools": "^3.6.11",
-    "@jest/globals": "^30.5.2",
-    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
-    "jest": "^30.5.2",
+    "@types/bun": "^1.5.0",
     "prettier": "^3.10.3",
-    "rimraf": "^6.1.7",
     "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=20.19.0",
-    "bun": ">=1.2.0"
+    "bun": ">=1.3.0"
   },
   "optionalDependencies": {
     "koffi": "^3.6.0"
+  },
+  "prettier": {
+    "printWidth": 80,
+    "trailingComma": "all",
+    "singleQuote": true,
+    "proseWrap": "always",
+    "tabWidth": 2,
+    "useTabs": false,
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": "*.json",
+        "options": { "parser": "json" }
+      }
+    ]
   }
 }
