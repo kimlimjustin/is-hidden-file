@@ -1,8 +1,9 @@
 // This is weird, but it works. The native module thing is kinda picky :/
-import { isHiddenFile } from '../../lib/esm/index.js';
+import { isHiddenFile } from '../../lib/index.js';
 import * as path from 'path';
 import { platform } from 'os';
 import { cwd } from 'process';
+import { describe, expect, test } from '@jest/globals';
 
 test('Is .git folder hidden?', () => {
   expect(isHiddenFile(path.join(__dirname, '..', '..', '.git'))).toBe(true);

@@ -1,15 +1,11 @@
 {
-  "transform": {
-    "^.+\\.(t|j)sx?$": [
-      "ts-jest",
-      { "useESM": true, "tsconfig": "tsconfig.esm.json" }
-    ]
-  },
-  "extensionsToTreatAsEsm": [".ts", ".tsx"],
-  "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
-  "moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json", "node"],
+  "extensionsToTreatAsEsm": [".ts", ".tsx", ".jsx"],
+  "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(mjs|jsx?|tsx?)$",
+  "moduleFileExtensions": ["mjs", "ts", "tsx", "js", "jsx", "json", "node"],
   "moduleNameMapper": {
     "^(\\.{1,2}/.*)\\.js$": "$1"
   },
+  "testEnvironment": "node",
+  "transform":{},
   "collectCoverage": true
 }
